@@ -1,0 +1,1188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf8f4">
+<title>Life Goals</title>
+
+<style>
+:root {
+  --background: #faf8f4;
+  --green: #125b4c;
+  --medium-green: #43877a;
+  --light-green: #80b4a9;
+  --gold: #a38b73;
+  --text: #242824;
+  --muted: #777b77;
+  --border: #e3e2dd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 24px 20px 120px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+header {
+  text-align: center;
+  padding: 20px 0 30px;
+  background: radial-gradient(
+    ellipse at center,
+    #eae5de 0%,
+    transparent 70%
+  );
+}
+
+.header-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 12px;
+  color: var(--gold);
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 7vw, 48px);
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 10px auto;
+  max-width: 460px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: #ffffff80;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.card-heading {
+  padding: 16px;
+  background: #e7efe8;
+  font-weight: 600;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.spiritual-heading {
+  background: #e1ebee;
+}
+
+.small-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.question:last-child {
+  border-bottom: none;
+}
+
+.question-text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.answer {
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: 1px solid #b8c5ba;
+  background: transparent;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.answer.no {
+  color: #666;
+  border-color: #bdbdbd;
+}
+
+.answer.yes.selected {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.answer.no.selected {
+  background: #727772;
+  color: white;
+}
+
+.section-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 15px 0 25px;
+}
+
+select, input {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  min-width: 0;
+}
+
+.rings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 30px 0;
+}
+
+.ring {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.ring-inner {
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5px;
+}
+
+.percentage {
+  font-size: clamp(23px, 5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.ring-icon {
+  width: clamp(20px, 4vw, 35px);
+  height: clamp(20px, 4vw, 35px);
+  margin: 6px;
+}
+
+.ring-label {
+  font-size: clamp(11px, 2.5vw, 16px);
+  line-height: 1.2;
+}
+
+.ring-detail {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.finance-summary {
+  padding: 22px;
+}
+
+.finance-summary h2 {
+  margin-top: 0;
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: 20px;
+  background: #e0e2dd;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 17px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.step.current {
+  background: #e8efe9;
+  border-radius: 10px;
+}
+
+.step:last-child {
+  border-bottom: none;
+}
+
+.step-marker {
+  flex-shrink: 0;
+  width: 29px;
+  height: 29px;
+  border: 2px solid #b7bcb6;
+  border-radius: 50%;
+  background: transparent;
+  color: #777;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.step-marker.complete {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.step-marker.current {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.step-content {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.step-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.step-description {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.amounts {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.amounts label {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.amounts input {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  gap: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #ffffff80;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #eae7e0;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.contact-name {
+  flex: 1;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-time {
+  border: none;
+  border-radius: 30px;
+  padding: 10px 14px;
+  min-width: 110px;
+  font-size: 13px;
+}
+
+.delete {
+  border: none;
+  background: none;
+  color: #999;
+  font-size: 20px;
+  padding: 3px;
+}
+
+.add-contact {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.add-contact input {
+  flex: 1;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.gradient {
+  width: 100px;
+  height: 10px;
+  border-radius: 20px;
+  background: linear-gradient(
+    to right, #e0edcf, #accb9c, #729d78, #28543e
+  );
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.date-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 10;
+}
+
+.nav-inner {
+  display: flex;
+  max-width: 850px;
+  margin: auto;
+}
+
+.nav-button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #777;
+  padding: 13px 2px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-button svg {
+  width: 27px;
+  height: 27px;
+}
+
+.nav-button.active {
+  color: var(--green);
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .question {
+    padding: 15px 10px;
+    gap: 7px;
+  }
+
+  .question-text {
+    font-size: 13px;
+  }
+
+  .question .small-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .answer {
+    padding: 9px 10px;
+  }
+
+  .rings {
+    gap: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+  <!-- REPORT PAGE -->
+  <section id="report" class="page active">
+    <header>
+      <div class="header-icon" data-icon="report"></div>
+      <h1>Report</h1>
+      <p>Log today's progress on your goals.</p>
+    </header>
+
+    <div class="date-control">
+      <input type="date" id="report-date">
+    </div>
+
+    <div class="card">
+      <div class="card-heading">
+        <span class="small-icon" data-icon="physical"></span>
+        Physical Goals
+      </div>
+      <div id="physical-questions"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-heading spiritual-heading">
+        <span class="small-icon" data-icon="spiritual"></span>
+        Spiritual Goals
+      </div>
+      <div id="spiritual-questions"></div>
+    </div>
+
+    <p class="note" id="report-status"></p>
+  </section>
+
+  <!-- FINANCIAL PAGE -->
+  <section id="financial" class="page">
+    <header>
+      <div class="header-icon" data-icon="financial"></div>
+      <h1>Financial Goals</h1>
+      <p>Build financial stability and long-term freedom.</p>
+    </header>
+
+    <div class="card finance-summary" id="finance-summary"></div>
+    <div id="financial-steps"></div>
+  </section>
+
+  <!-- PHYSICAL PAGE -->
+  <section id="physical" class="page">
+    <header>
+      <div class="header-icon" data-icon="physical"></div>
+      <h1>Physical Goals</h1>
+      <p>Build a healthier, stronger you through consistent daily habits.</p>
+    </header>
+
+    <div class="section-top">
+      <h2>Your Progress</h2>
+      <select id="physical-period">
+        <option value="7">Last 7 days</option>
+        <option value="30" selected>Last 30 days</option>
+        <option value="90">Last 90 days</option>
+        <option value="365">Last year</option>
+      </select>
+    </div>
+
+    <div class="rings" id="physical-rings"></div>
+    <p class="note">Your progress updates automatically when you report your goals.</p>
+  </section>
+
+  <!-- SPIRITUAL PAGE -->
+  <section id="spiritual" class="page">
+    <header>
+      <div class="header-icon" data-icon="spiritual"></div>
+      <h1>Spiritual Goals</h1>
+      <p>Draw closer to the Lord through consistent spiritual habits.</p>
+    </header>
+
+    <div class="section-top">
+      <h2>Your Progress</h2>
+      <select id="spiritual-period">
+        <option value="7">Last 7 days</option>
+        <option value="30" selected>Last 30 days</option>
+        <option value="90">Last 90 days</option>
+        <option value="365">Last year</option>
+      </select>
+    </div>
+
+    <div class="rings" id="spiritual-rings"></div>
+    <p class="note">Your progress updates automatically when you report your goals.</p>
+  </section>
+
+  <!-- SOCIAL PAGE -->
+  <section id="social" class="page">
+    <header>
+      <div class="header-icon" data-icon="social"></div>
+      <h1>Social Goals</h1>
+      <p>Stay connected with the people who matter most.</p>
+    </header>
+
+    <div class="legend">
+      Recent
+      <div class="gradient"></div>
+      Longer ago
+    </div>
+
+    <div id="contact-list"></div>
+
+    <form class="add-contact" id="contact-form">
+      <input id="contact-name" placeholder="Add a person" required maxlength="80">
+      <button class="primary" type="submit">+ Add</button>
+    </form>
+
+    <p class="note">
+      Tap a person's green tracker to record your latest contact.
+      Any form of contact counts.
+    </p>
+  </section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <button class="nav-button active" data-page="report">
+      <span data-icon="report"></span>
+      Report
+    </button>
+    <button class="nav-button" data-page="financial">
+      <span data-icon="financial"></span>
+      Financial
+    </button>
+    <button class="nav-button" data-page="physical">
+      <span data-icon="physical"></span>
+      Physical
+    </button>
+    <button class="nav-button" data-page="spiritual">
+      <span data-icon="spiritual"></span>
+      Spiritual
+    </button>
+    <button class="nav-button" data-page="social">
+      <span data-icon="social"></span>
+      Social
+    </button>
+  </div>
+</nav>
+
+<script>
+
+// LINE ART ICONS
+
+const icons = {
+  report: '<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="#faf8f4"/><path d="m8 12 2 2 5-5M8 18h8"/>',
+
+  financial: '<ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v12c0 4 12 4 12 0V6M3 10c0 4 12 4 12 0M3 14c0 4 12 4 12 0"/><path d="M15 3c5-2 7 0 7 2v12c0 2-3 3-7 2M15 9c4 1 7-1 7-3M15 13c4 1 7-1 7-3"/>',
+
+  physical: '<rect x="3" y="5" width="4" height="14" rx="1"/><rect x="17" y="5" width="4" height="14" rx="1"/><path d="M7 12h10M1 9v6M23 9v6"/>',
+
+  spiritual: '<path d="M2 22h20M4 22V12h4v10M16 22V12h4v10M8 22V7h8v15M10 7V4h4v3M12 4V1M10 22v-7h4v7"/>',
+
+  social: '<circle cx="12" cy="6" r="3"/><circle cx="4" cy="9" r="2.5"/><circle cx="20" cy="9" r="2.5"/><path d="M6 22v-5a6 6 0 0 1 12 0v5ZM1 21v-5a4 4 0 0 1 5-4M23 21v-5a4 4 0 0 0-5-4"/>',
+
+  diet: '<path d="M12 7C4 1 0 12 6 20c2 3 4 1 6 1s4 2 6-1c6-8 2-19-6-13ZM12 7c0-4 2-5 5-5"/>',
+
+  sleep: '<path d="M2 5v16M22 12v9M2 17h20M2 11h16a4 4 0 0 1 4 4v2"/><rect x="5" y="7" width="6" height="4" rx="1"/>',
+
+  prayer: '<path d="m12 2-3 10-5 5 5 5 3-6 3 6 5-5-5-5-3-10ZM12 2v14"/>',
+
+  scripture: '<path d="M12 5c-4-3-8-3-11-1v16c4-2 8-1 11 1 3-2 7-3 11-1V4c-3-2-7-2-11 1ZM12 5v16"/>'
+};
+
+function icon(name) {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name] || ""}</svg>`;
+}
+
+document.querySelectorAll("[data-icon]").forEach(el => {
+  el.innerHTML = icon(el.dataset.icon);
+});
+
+// LOCAL DATA STORAGE
+
+const storageKey = "lifeGoals_v1";
+
+let data;
+
+try {
+  data = JSON.parse(localStorage.getItem(storageKey)) || {};
+} catch {
+  data = {};
+}
+
+data.reports ||= {};
+data.completed ||= Array(7).fill(false);
+data.amounts ||= {};
+data.contacts ||= [];
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+  } catch {
+    alert("Your browser could not save your progress.");
+  }
+}
+
+// DATE HELPERS
+
+function dateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function daysSince(date) {
+  if (!date) return null;
+
+  const today = Date.UTC(
+    ...dateKey().split("-").map((n, i) => Number(n) - (i === 1 ? 1 : 0))
+  );
+
+  const previous = Date.UTC(
+    ...date.split("-").map((n, i) => Number(n) - (i === 1 ? 1 : 0))
+  );
+
+  return Math.max(0, Math.floor((today - previous) / 86400000));
+}
+
+// NAVIGATION
+
+function openPage(page) {
+  document.querySelectorAll(".page").forEach(el => {
+    el.classList.toggle("active", el.id === page);
+  });
+
+  document.querySelectorAll(".nav-button").forEach(el => {
+    el.classList.toggle("active", el.dataset.page === page);
+  });
+
+  if (page === "physical" || page === "spiritual") {
+    renderRings(page);
+  }
+
+  if (page === "financial") renderFinance();
+  if (page === "social") renderContacts();
+  if (page === "report") renderReport();
+
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll(".nav-button").forEach(button => {
+  button.addEventListener("click", () => {
+    openPage(button.dataset.page);
+  });
+});
+
+// HABITS
+
+const physicalHabits = [
+  {
+    id: "diet",
+    label: "Eating Right",
+    question: "Did you eat according to your plan?",
+    icon: "diet"
+  },
+  {
+    id: "sleep",
+    label: "Sleeping Enough",
+    question: "Did you get enough sleep?",
+    icon: "sleep"
+  },
+  {
+    id: "exercise",
+    label: "Exercising",
+    question: "Did you exercise?",
+    icon: "physical"
+  }
+];
+
+const spiritualHabits = [
+  {
+    id: "prayer",
+    label: "Daily Prayer",
+    question: "Did you pray today?",
+    icon: "prayer"
+  },
+  {
+    id: "scripture",
+    label: "Scripture Study",
+    question: "Did you study the scriptures today?",
+    icon: "scripture"
+  },
+  {
+    id: "temple",
+    label: "Temple Attendance",
+    question: "Did you attend the temple today?",
+    icon: "spiritual"
+  }
+];
+
+const reportDate = document.getElementById("report-date");
+
+reportDate.value = dateKey();
+reportDate.max = dateKey();
+
+reportDate.addEventListener("change", renderReport);
+
+function renderReport() {
+  const date = reportDate.value || dateKey();
+  const report = data.reports[date] || {};
+
+  function renderQuestions(habits, containerId) {
+    document.getElementById(containerId).innerHTML =
+      habits.map(habit => `
+        <div class="question">
+          <span class="small-icon">${icon(habit.icon)}</span>
+          <span class="question-text">${habit.question}</span>
+          <button
+            class="answer yes ${report[habit.id] === true ? "selected" : ""}"
+            onclick="recordHabit('${habit.id}', true)"
+            aria-pressed="${report[habit.id] === true}"
+          >YES</button>
+          <button
+            class="answer no ${report[habit.id] === false ? "selected" : ""}"
+            onclick="recordHabit('${habit.id}', false)"
+            aria-pressed="${report[habit.id] === false}"
+          >NO</button>
+        </div>
+      `).join("");
+  }
+
+  renderQuestions(physicalHabits, "physical-questions");
+  renderQuestions(spiritualHabits, "spiritual-questions");
+
+  const count = [...physicalHabits, ...spiritualHabits]
+    .filter(h => typeof report[h.id] === "boolean").length;
+
+  document.getElementById("report-status").textContent =
+    `${count} of 6 goals reported · Automatically saved`;
+}
+
+function recordHabit(habit, value) {
+  const date = reportDate.value || dateKey();
+
+  if (date > dateKey()) return;
+
+  data.reports[date] ||= {};
+  data.reports[date][habit] = value;
+
+  save();
+  renderReport();
+}
+
+// PROGRESS RINGS
+
+function renderRings(page) {
+  const habits = page === "physical"
+    ? physicalHabits
+    : spiritualHabits;
+
+  const period = Number(
+    document.getElementById(`${page}-period`).value
+  );
+
+  const colors = ["#125b4c", "#43877a", "#80b4a9"];
+
+  document.getElementById(`${page}-rings`).innerHTML =
+    habits.map((habit, index) => {
+      let yes = 0;
+      let reported = 0;
+
+      for (let i = 0; i < period; i++) {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+
+        const answer = data.reports[dateKey(date)]?.[habit.id];
+
+        if (typeof answer === "boolean") reported++;
+        if (answer === true) yes++;
+      }
+
+      const percentage = Math.round(yes / period * 100);
+
+      return `
+        <div>
+          <div class="ring" style="
+            background: conic-gradient(
+              ${colors[index]} ${percentage}%,
+              #e2e3df ${percentage}% 100%
+            );
+          ">
+            <div class="ring-inner">
+              <div class="percentage">${percentage}%</div>
+              <div class="ring-icon">${icon(habit.icon)}</div>
+              <div class="ring-label">${habit.label}</div>
+            </div>
+          </div>
+          <div class="ring-detail">
+            ${yes} of ${period} days<br>
+            ${reported} days reported
+          </div>
+        </div>
+      `;
+    }).join("");
+}
+
+document.getElementById("physical-period")
+  .addEventListener("change", () => renderRings("physical"));
+
+document.getElementById("spiritual-period")
+  .addEventListener("change", () => renderRings("spiritual"));
+
+// FINANCIAL MILESTONES
+
+const steps = [
+  {
+    title: "Build a Starter Emergency Fund",
+    description: "Save $1,000 for unexpected expenses.",
+    target: 1000
+  },
+  {
+    title: "Become Debt Free",
+    description: "Pay off all debt except your mortgage."
+  },
+  {
+    title: "Build a Full Emergency Fund",
+    description: "Save 3–6 months of living expenses."
+  },
+  {
+    title: "Invest for Retirement",
+    description: "Invest 15% of your household income.",
+    target: 15,
+    unit: "%"
+  },
+  {
+    title: "Save for Your Children's Education",
+    description: "Prepare for future education expenses."
+  },
+  {
+    title: "Pay Off Your Home",
+    description: "Become completely mortgage free."
+  },
+  {
+    title: "Build Wealth and Give",
+    description: "Continue growing wealth and giving generously."
+  }
+];
+
+function renderFinance() {
+  const complete = data.completed.filter(Boolean).length;
+  const current = data.completed.findIndex(value => !value);
+
+  document.getElementById("finance-summary").innerHTML = `
+    <h2>Overall Progress</h2>
+    <div style="font-family:Georgia;font-size:30px">
+      ${current === -1 ? "All milestones complete" : `Milestone ${current + 1} of 7`}
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" style="width:${complete / 7 * 100}%"></div>
+    </div>
+    <div class="note" style="text-align:left">
+      ${complete} of 7 milestones complete
+    </div>
+  `;
+
+  document.getElementById("financial-steps").innerHTML =
+    steps.map((step, i) => {
+      const done = data.completed[i];
+      const active = current === i;
+
+      const amount = data.amounts[i] || {};
+      const saved = amount.saved || 0;
+      const target = step.target ?? amount.target ?? 0;
+      const percentage = target > 0
+        ? Math.min(100, Math.round(saved / target * 100))
+        : 0;
+
+      const unit = step.unit || "$";
+
+      return `
+        <div class="step ${active ? "current" : ""}">
+          <button
+            class="step-marker ${done ? "complete" : active ? "current" : ""}"
+            onclick="toggleStep(${i})"
+            aria-label="${done ? "Reopen" : "Complete"} milestone ${i + 1}"
+          >${done ? "✓" : i + 1}</button>
+
+          <div class="step-content">
+            <div class="step-title">${step.title}</div>
+            <div class="step-description">${step.description}</div>
+
+            ${active && i !== 6 ? `
+              <div class="amounts">
+                <label>
+                  ${i === 3 ? "Income invested (%)" : "Progress ($)"}
+                  <input type="number" min="0" step="any"
+                    value="${saved}"
+                    onchange="updateAmount(${i}, 'saved', this.value)">
+                </label>
+
+                <label>
+                  Target (${unit})
+                  <input type="number" min="0" step="any"
+                    value="${target}"
+                    ${step.target !== undefined ? "readonly" : ""}
+                    onchange="updateAmount(${i}, 'target', this.value)">
+                </label>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${percentage}%"></div>
+              </div>
+
+              <div class="note" style="text-align:left">
+                ${percentage}% of target
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+}
+
+function toggleStep(index) {
+  if (!data.completed[index]) {
+    if (!confirm("Mark this milestone as complete?")) return;
+  }
+
+  data.completed[index] = !data.completed[index];
+  save();
+  renderFinance();
+}
+
+function updateAmount(index, field, value) {
+  data.amounts[index] ||= {};
+  data.amounts[index][field] = Math.max(0, Number(value) || 0);
+  save();
+  renderFinance();
+}
+
+// SOCIAL CONTACT TRACKER
+
+function contactColor(days) {
+  if (days === null || days >= 30) {
+    return { background: "#28543e", text: "#ffffff" };
+  }
+
+  if (days >= 14) {
+    return { background: "#729d78", text: "#ffffff" };
+  }
+
+  if (days >= 7) {
+    return { background: "#98ba91", text: "#183b27" };
+  }
+
+  if (days >= 3) {
+    return { background: "#b8d2a8", text: "#183b27" };
+  }
+
+  return { background: "#e0edcf", text: "#183b27" };
+}
+
+function contactLabel(days) {
+  if (days === null) return "Not logged";
+  if (days === 0) return "Today";
+  if (days === 1) return "Yesterday";
+  return `${days} days ago`;
+}
+
+function renderContacts() {
+  const container = document.getElementById("contact-list");
+
+  container.replaceChildren();
+
+  if (data.contacts.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "note";
+    empty.textContent = "Add someone you want to stay connected with.";
+    container.appendChild(empty);
+  }
+
+  data.contacts.forEach((person, index) => {
+    const days = daysSince(person.lastContact);
+    const color = contactColor(days);
+
+    const row = document.createElement("div");
+    row.className = "contact";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = person.name
+      .split(" ")
+      .map(word => word[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
+
+    const name = document.createElement("div");
+    name.className = "contact-name";
+    name.textContent = person.name;
+
+    const tracker = document.createElement("button");
+    tracker.className = "contact-time";
+    tracker.style.background = color.background;
+    tracker.style.color = color.text;
+    tracker.textContent = contactLabel(days);
+
+    tracker.addEventListener("click", () => {
+      const date = prompt(
+        `When did you last contact ${person.name}? (YYYY-MM-DD)`,
+        dateKey()
+      );
+
+      if (!date) return;
+
+      const parsed = new Date(date + "T12:00:00");
+
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        Number.isNaN(parsed.getTime()) ||
+        dateKey(parsed) !== date ||
+        date > dateKey()
+      ) {
+        alert("Please enter a valid date that is not in the future.");
+        return;
+      }
+
+      person.lastContact = date;
+      save();
+      renderContacts();
+    });
+
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", `Remove ${person.name}`);
+
+    remove.addEventListener("click", () => {
+      if (confirm(`Remove ${person.name} from your contacts?`)) {
+        data.contacts.splice(index, 1);
+        save();
+        renderContacts();
+      }
+    });
+
+    row.append(avatar, name, tracker, remove);
+    container.appendChild(row);
+  });
+}
+
+document.getElementById("contact-form")
+  .addEventListener("submit", event => {
+    event.preventDefault();
+
+    const input = document.getElementById("contact-name");
+    const name = input.value.trim();
+
+    if (!name) return;
+
+    data.contacts.push({
+      name: name,
+      lastContact: null
+    });
+
+    input.value = "";
+    save();
+    renderContacts();
+  });
+
+// INITIALIZE APP
+
+renderReport();
+renderFinance();
+renderRings("physical");
+renderRings("spiritual");
+renderContacts();
+
+</script>
+</body>
+</html>
