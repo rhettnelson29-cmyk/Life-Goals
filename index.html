@@ -2093,5 +2093,566 @@ renderContacts();
 
 </script>
 
+<style>
+
+/* SOCIAL REPORT SECTION */
+
+.social-heading {
+  background: #e7efe8;
+}
+
+.social-report-form {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.social-report-form label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.social-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.social-input-row input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.social-record-button {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.social-message {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+
+.social-message.success {
+  color: var(--green);
+}
+
+.social-message.error {
+  color: #a64b42;
+}
+
+.social-recorded-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.social-recorded-person {
+  background: #e0edcf;
+  color: #183b27;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.social-recorded-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+</style>
+
+<script>
+
+/* =====================================
+   SOCIAL REPORT UPDATE
+   ===================================== */
+
+// Preserve all existing app data.
+
+data.socialReports ||= {};
+
+// Create the Social Goals card.
+
+const socialReportCard = document.createElement("div");
+
+socialReportCard.className = "card";
+socialReportCard.id = "social-report-card";
+
+socialReportCard.innerHTML = `
+  <div class="card-heading social-heading">
+
+    <span class="small-icon">
+      ${icon("social")}
+    </span>
+
+    Social Goals
+
+  </div>
+
+  <div id="social-report-content"></div>
+`;
+
+// Place the card below Spiritual Goals.
+
+const reportStatusElement =
+  document.getElementById("report-status");
+
+reportStatusElement.before(socialReportCard);
+
+
+/* =====================================
+   NAME MATCHING
+   ===================================== */
+
+// Ignore capitalization and leading/trailing spaces.
+// Spelling must match the existing contact.
+
+function normalizeContactName(name) {
+
+  return name.trim().toLowerCase();
+
+}
+
+
+/* =====================================
+   DAILY SOCIAL REPORT
+   ===================================== */
+
+function getSocialReport(date) {
+
+  return data.socialReports[date] || {
+
+    answer: null,
+
+    people: []
+
+  };
+
+}
+
+function renderSocialReport() {
+
+  const date = reportDate.value || dateKey();
+
+  const report = getSocialReport(date);
+
+  const container = document.getElementById(
+    "social-report-content"
+  );
+
+  container.innerHTML = `
+
+    <div class="question">
+
+      <span class="small-icon">
+        ${icon("social")}
+      </span>
+
+      <span class="question-text">
+        Did you contact anyone today?
+      </span>
+
+      <button
+        class="answer yes ${
+          report.answer === true ? "selected" : ""
+        }"
+        onclick="recordSocialAnswer(true)"
+        aria-pressed="${report.answer === true}"
+      >
+        YES
+      </button>
+
+      <button
+        class="answer no ${
+          report.answer === false ? "selected" : ""
+        }"
+        onclick="recordSocialAnswer(false)"
+        aria-pressed="${report.answer === false}"
+      >
+        NO
+      </button>
+
+    </div>
+
+    ${report.answer === true ? `
+
+      <div class="social-report-form">
+
+        <form id="social-contact-report-form">
+
+          <label for="social-report-name">
+            Who did you contact?
+          </label>
+
+          <div class="social-input-row">
+
+            <input
+              type="text"
+              id="social-report-name"
+              placeholder="Enter person's name"
+              autocomplete="off"
+              maxlength="80"
+              required
+            >
+
+            <button
+              type="submit"
+              class="social-record-button"
+            >
+              Record
+            </button>
+
+          </div>
+
+        </form>
+
+        <p
+          id="social-report-message"
+          class="social-message"
+          role="status"
+        ></p>
+
+        <div id="social-recorded-people"></div>
+
+      </div>
+
+    ` : ""}
+
+  `;
+
+  if (report.answer === true) {
+
+    document.getElementById(
+      "social-contact-report-form"
+    ).addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      recordSocialContact();
+
+    });
+
+    renderRecordedPeople();
+
+  }
+
+}
+
+
+/* =====================================
+   YES / NO BUTTONS
+   ===================================== */
+
+function recordSocialAnswer(answer) {
+
+  const date = reportDate.value || dateKey();
+
+  if (!validDate(date) || date > dateKey()) {
+    return;
+  }
+
+  data.socialReports[date] ||= {
+
+    answer: null,
+
+    people: []
+
+  };
+
+  const report = data.socialReports[date];
+
+  // Prevent contradicting already recorded contacts.
+
+  if (answer === false && report.people.length > 0) {
+
+    alert(
+      "You have already recorded contact with someone " +
+      "on this date."
+    );
+
+    return;
+
+  }
+
+  report.answer = answer;
+
+  save();
+
+  renderSocialReport();
+
+  if (answer === true) {
+
+    document.getElementById(
+      "social-report-name"
+    )?.focus();
+
+  }
+
+}
+
+
+/* =====================================
+   RECORD CONTACT
+   ===================================== */
+
+function recordSocialContact() {
+
+  const date = reportDate.value || dateKey();
+
+  if (!validDate(date) || date > dateKey()) {
+    return;
+  }
+
+  const input = document.getElementById(
+    "social-report-name"
+  );
+
+  const enteredName = input.value.trim();
+
+  if (!enteredName) return;
+
+  const normalizedName =
+    normalizeContactName(enteredName);
+
+  // Find an exact spelling match.
+  // Capitalization does not matter.
+
+  const matches = data.contacts.filter(person =>
+
+    normalizeContactName(person.name) ===
+    normalizedName
+
+  );
+
+  // Do not automatically create new contacts.
+
+  if (matches.length === 0) {
+
+    showSocialMessage(
+
+      "No matching person found. Check the spelling " +
+      "or add them on the Social page.",
+
+      "error"
+
+    );
+
+    return;
+
+  }
+
+  // Avoid updating the wrong person if names
+  // are duplicated on the Social page.
+
+  if (matches.length > 1) {
+
+    showSocialMessage(
+
+      "Multiple contacts have this name. " +
+      "Please give them unique names on the Social page.",
+
+      "error"
+
+    );
+
+    return;
+
+  }
+
+  const person = matches[0];
+
+  data.socialReports[date] ||= {
+
+    answer: true,
+
+    people: []
+
+  };
+
+  const report = data.socialReports[date];
+
+  // Prevent recording the same person twice
+  // on the same date.
+
+  const alreadyRecorded = report.people.some(name =>
+
+    normalizeContactName(name) === normalizedName
+
+  );
+
+  if (alreadyRecorded) {
+
+    showSocialMessage(
+
+      "You have already recorded contact with " +
+      person.name + " for this date.",
+
+      "error"
+
+    );
+
+    return;
+
+  }
+
+  // Record the person's original saved name.
+
+  report.answer = true;
+
+  report.people.push(person.name);
+
+  // Update the person's most recent contact date.
+  // Backdated reports cannot overwrite newer contact.
+
+  if (
+
+    !validDate(person.lastContact) ||
+
+    date >= person.lastContact
+
+  ) {
+
+    person.lastContact = date;
+
+  }
+
+  save();
+
+  // Update the Social page immediately.
+
+  renderContacts();
+
+  // Update the list of people contacted.
+
+  renderRecordedPeople();
+
+  input.value = "";
+
+  showSocialMessage(
+
+    "Contact recorded for " + person.name + ".",
+
+    "success"
+
+  );
+
+  input.focus();
+
+}
+
+
+/* =====================================
+   SUCCESS AND ERROR MESSAGES
+   ===================================== */
+
+function showSocialMessage(message, type) {
+
+  const element = document.getElementById(
+    "social-report-message"
+  );
+
+  if (!element) return;
+
+  element.textContent = message;
+
+  element.className =
+    "social-message " + type;
+
+}
+
+
+/* =====================================
+   DISPLAY PEOPLE ALREADY CONTACTED
+   ===================================== */
+
+function renderRecordedPeople() {
+
+  const date = reportDate.value || dateKey();
+
+  const report = getSocialReport(date);
+
+  const container = document.getElementById(
+    "social-recorded-people"
+  );
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (report.people.length === 0) return;
+
+  const label = document.createElement("div");
+
+  label.className = "social-recorded-label";
+
+  label.textContent =
+    "People contacted (" + report.people.length + ")";
+
+  const list = document.createElement("div");
+
+  list.className = "social-recorded-list";
+
+  report.people.forEach(name => {
+
+    const person = document.createElement("span");
+
+    person.className = "social-recorded-person";
+
+    person.textContent = "✓ " + name;
+
+    list.appendChild(person);
+
+  });
+
+  container.append(label, list);
+
+}
+
+
+/* =====================================
+   CONNECT TO EXISTING REPORT PAGE
+   ===================================== */
+
+// Preserve the existing physical and spiritual
+// report functionality.
+
+const originalRenderReport = renderReport;
+
+renderReport = function() {
+
+  originalRenderReport();
+
+  renderSocialReport();
+
+};
+
+// Refresh the social section when the date changes.
+
+reportDate.addEventListener("change", () => {
+
+  renderSocialReport();
+
+});
+
+// Save the updated data structure.
+
+save();
+
+// Initialize the new Social Goals section.
+
+renderReport();
+
+</script>
+
 </body>
 </html>
